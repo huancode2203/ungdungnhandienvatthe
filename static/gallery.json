@@ -1,0 +1,554 @@
+{
+  "themes": [
+    [
+      "pets",
+      "Bạn bốn chân",
+      "🐾",
+      "mint"
+    ],
+    [
+      "farm",
+      "Nông trại",
+      "🐮",
+      "butter"
+    ],
+    [
+      "nature",
+      "Khám phá thiên nhiên",
+      "🐘",
+      "sky"
+    ],
+    [
+      "fruit",
+      "Giỏ trái cây",
+      "🍎",
+      "peach"
+    ],
+    [
+      "table",
+      "Bàn ăn của bé",
+      "🥣",
+      "pink"
+    ],
+    [
+      "home",
+      "Góc nhà thân quen",
+      "🏡",
+      "mint"
+    ]
+  ],
+  "cards": [
+    {
+      "file": "000000241326.jpg",
+      "theme": "pets",
+      "labels": [
+        "dog"
+      ],
+      "main": "dog",
+      "title": "Bạn nhỏ bốn chân",
+      "source": "https://cocodataset.org/#explore?id=241326"
+    },
+    {
+      "file": "000000443303.jpg",
+      "theme": "pets",
+      "labels": [
+        "cat"
+      ],
+      "main": "cat",
+      "title": "Con mèo",
+      "source": "https://cocodataset.org/#explore?id=443303"
+    },
+    {
+      "file": "000000264441.jpg",
+      "theme": "pets",
+      "labels": [
+        "cat"
+      ],
+      "main": "cat",
+      "title": "Con mèo",
+      "source": "https://cocodataset.org/#explore?id=264441"
+    },
+    {
+      "file": "000000206831.jpg",
+      "theme": "pets",
+      "labels": [
+        "dog"
+      ],
+      "main": "dog",
+      "title": "Con chó",
+      "source": "https://cocodataset.org/#explore?id=206831"
+    },
+    {
+      "file": "000000311789.jpg",
+      "theme": "pets",
+      "labels": [
+        "cat"
+      ],
+      "main": "cat",
+      "title": "Con mèo",
+      "source": "https://cocodataset.org/#explore?id=311789"
+    },
+    {
+      "file": "000000399655.jpg",
+      "theme": "pets",
+      "labels": [
+        "dog"
+      ],
+      "main": "dog",
+      "title": "Con chó",
+      "source": "https://cocodataset.org/#explore?id=399655"
+    },
+    {
+      "file": "000000187236.jpg",
+      "theme": "pets",
+      "labels": [
+        "cat",
+        "chair"
+      ],
+      "main": "cat",
+      "title": "Con mèo",
+      "source": "https://cocodataset.org/#explore?id=187236"
+    },
+    {
+      "file": "000000138492.jpg",
+      "theme": "pets",
+      "labels": [
+        "dog"
+      ],
+      "main": "dog",
+      "title": "Con chó",
+      "source": "https://cocodataset.org/#explore?id=138492"
+    },
+    {
+      "file": "000000222863.jpg",
+      "theme": "farm",
+      "labels": [
+        "cow"
+      ],
+      "main": "cow",
+      "title": "Con bò",
+      "source": "https://cocodataset.org/#explore?id=222863"
+    },
+    {
+      "file": "000000356968.jpg",
+      "theme": "farm",
+      "labels": [
+        "horse"
+      ],
+      "main": "horse",
+      "title": "Con ngựa",
+      "source": "https://cocodataset.org/#explore?id=356968"
+    },
+    {
+      "file": "000000428562.jpg",
+      "theme": "farm",
+      "labels": [
+        "sheep"
+      ],
+      "main": "sheep",
+      "title": "Con cừu",
+      "source": "https://cocodataset.org/#explore?id=428562"
+    },
+    {
+      "file": "000000311392.jpg",
+      "theme": "farm",
+      "labels": [
+        "cow"
+      ],
+      "main": "cow",
+      "title": "Con bò",
+      "source": "https://cocodataset.org/#explore?id=311392"
+    },
+    {
+      "file": "000000049269.jpg",
+      "theme": "farm",
+      "labels": [
+        "horse"
+      ],
+      "main": "horse",
+      "title": "Con ngựa",
+      "source": "https://cocodataset.org/#explore?id=49269"
+    },
+    {
+      "file": "000000066561.jpg",
+      "theme": "farm",
+      "labels": [
+        "sheep"
+      ],
+      "main": "sheep",
+      "title": "Con cừu",
+      "source": "https://cocodataset.org/#explore?id=66561"
+    },
+    {
+      "file": "000000118594.jpg",
+      "theme": "farm",
+      "labels": [
+        "cow"
+      ],
+      "main": "cow",
+      "title": "Con bò",
+      "source": "https://cocodataset.org/#explore?id=118594"
+    },
+    {
+      "file": "000000281447.jpg",
+      "theme": "farm",
+      "labels": [
+        "horse"
+      ],
+      "main": "horse",
+      "title": "Con ngựa",
+      "source": "https://cocodataset.org/#explore?id=281447"
+    },
+    {
+      "file": "000000056545.jpg",
+      "theme": "nature",
+      "labels": [
+        "bird"
+      ],
+      "main": "bird",
+      "title": "Con chim",
+      "source": "https://cocodataset.org/#explore?id=56545"
+    },
+    {
+      "file": "000000267169.jpg",
+      "theme": "nature",
+      "labels": [
+        "elephant"
+      ],
+      "main": "elephant",
+      "title": "Con voi",
+      "source": "https://cocodataset.org/#explore?id=267169"
+    },
+    {
+      "file": "000000270705.jpg",
+      "theme": "nature",
+      "labels": [
+        "bird"
+      ],
+      "main": "bird",
+      "title": "Con chim",
+      "source": "https://cocodataset.org/#explore?id=270705"
+    },
+    {
+      "file": "000000263860.jpg",
+      "theme": "nature",
+      "labels": [
+        "elephant"
+      ],
+      "main": "elephant",
+      "title": "Con voi",
+      "source": "https://cocodataset.org/#explore?id=263860"
+    },
+    {
+      "file": "000000337987.jpg",
+      "theme": "nature",
+      "labels": [
+        "bird"
+      ],
+      "main": "bird",
+      "title": "Con chim",
+      "source": "https://cocodataset.org/#explore?id=337987"
+    },
+    {
+      "file": "000000106757.jpg",
+      "theme": "nature",
+      "labels": [
+        "elephant"
+      ],
+      "main": "elephant",
+      "title": "Con voi",
+      "source": "https://cocodataset.org/#explore?id=106757"
+    },
+    {
+      "file": "000000186938.jpg",
+      "theme": "nature",
+      "labels": [
+        "bird"
+      ],
+      "main": "bird",
+      "title": "Con chim",
+      "source": "https://cocodataset.org/#explore?id=186938"
+    },
+    {
+      "file": "000000535156.jpg",
+      "theme": "nature",
+      "labels": [
+        "elephant"
+      ],
+      "main": "elephant",
+      "title": "Con voi",
+      "source": "https://cocodataset.org/#explore?id=535156"
+    },
+    {
+      "file": "000000158660.jpg",
+      "theme": "fruit",
+      "labels": [
+        "apple",
+        "banana",
+        "bowl"
+      ],
+      "main": "apple",
+      "title": "Buổi sáng của bé",
+      "source": "https://cocodataset.org/#explore?id=158660"
+    },
+    {
+      "file": "000000192871.jpg",
+      "theme": "fruit",
+      "labels": [
+        "orange"
+      ],
+      "main": "orange",
+      "title": "Giỏ quả sắc màu",
+      "source": "https://cocodataset.org/#explore?id=192871"
+    },
+    {
+      "file": "000000002587.jpg",
+      "theme": "fruit",
+      "labels": [
+        "banana"
+      ],
+      "main": "banana",
+      "title": "Quả chuối",
+      "source": "https://cocodataset.org/#explore?id=2587"
+    },
+    {
+      "file": "000000406570.jpg",
+      "theme": "fruit",
+      "labels": [
+        "apple"
+      ],
+      "main": "apple",
+      "title": "Quả táo",
+      "source": "https://cocodataset.org/#explore?id=406570"
+    },
+    {
+      "file": "000000479596.jpg",
+      "theme": "fruit",
+      "labels": [
+        "apple",
+        "orange"
+      ],
+      "main": "orange",
+      "title": "Quả cam",
+      "source": "https://cocodataset.org/#explore?id=479596"
+    },
+    {
+      "file": "000000482719.jpg",
+      "theme": "fruit",
+      "labels": [
+        "banana"
+      ],
+      "main": "banana",
+      "title": "Quả chuối",
+      "source": "https://cocodataset.org/#explore?id=482719"
+    },
+    {
+      "file": "000000213935.jpg",
+      "theme": "fruit",
+      "labels": [
+        "apple",
+        "orange"
+      ],
+      "main": "apple",
+      "title": "Quả táo",
+      "source": "https://cocodataset.org/#explore?id=213935"
+    },
+    {
+      "file": "000000185599.jpg",
+      "theme": "fruit",
+      "labels": [
+        "apple",
+        "orange"
+      ],
+      "main": "orange",
+      "title": "Quả cam",
+      "source": "https://cocodataset.org/#explore?id=185599"
+    },
+    {
+      "file": "000000028809.jpg",
+      "theme": "fruit",
+      "labels": [
+        "banana"
+      ],
+      "main": "banana",
+      "title": "Quả chuối",
+      "source": "https://cocodataset.org/#explore?id=28809"
+    },
+    {
+      "file": "000000465806.jpg",
+      "theme": "table",
+      "labels": [
+        "banana",
+        "bowl",
+        "cup"
+      ],
+      "main": "bowl",
+      "title": "Trên bàn có gì?",
+      "source": "https://cocodataset.org/#explore?id=465806"
+    },
+    {
+      "file": "000000311303.jpg",
+      "theme": "table",
+      "labels": [
+        "cup"
+      ],
+      "main": "cup",
+      "title": "Cái cốc",
+      "source": "https://cocodataset.org/#explore?id=311303"
+    },
+    {
+      "file": "000000173091.jpg",
+      "theme": "table",
+      "labels": [
+        "bottle"
+      ],
+      "main": "bottle",
+      "title": "Cái chai",
+      "source": "https://cocodataset.org/#explore?id=173091"
+    },
+    {
+      "file": "000000091654.jpg",
+      "theme": "table",
+      "labels": [
+        "bowl"
+      ],
+      "main": "bowl",
+      "title": "Cái bát",
+      "source": "https://cocodataset.org/#explore?id=91654"
+    },
+    {
+      "file": "000000523175.jpg",
+      "theme": "table",
+      "labels": [
+        "spoon"
+      ],
+      "main": "spoon",
+      "title": "Cái thìa",
+      "source": "https://cocodataset.org/#explore?id=523175"
+    },
+    {
+      "file": "000000504711.jpg",
+      "theme": "table",
+      "labels": [
+        "fork"
+      ],
+      "main": "fork",
+      "title": "Cái nĩa",
+      "source": "https://cocodataset.org/#explore?id=504711"
+    },
+    {
+      "file": "000000463283.jpg",
+      "theme": "table",
+      "labels": [
+        "cup"
+      ],
+      "main": "cup",
+      "title": "Cái cốc",
+      "source": "https://cocodataset.org/#explore?id=463283"
+    },
+    {
+      "file": "000000567825.jpg",
+      "theme": "table",
+      "labels": [
+        "bottle"
+      ],
+      "main": "bottle",
+      "title": "Cái chai",
+      "source": "https://cocodataset.org/#explore?id=567825"
+    },
+    {
+      "file": "000000550322.jpg",
+      "theme": "table",
+      "labels": [
+        "cup"
+      ],
+      "main": "cup",
+      "title": "Cái cốc",
+      "source": "https://cocodataset.org/#explore?id=550322"
+    },
+    {
+      "file": "000000196009.jpg",
+      "theme": "table",
+      "labels": [
+        "spoon"
+      ],
+      "main": "spoon",
+      "title": "Cái thìa",
+      "source": "https://cocodataset.org/#explore?id=196009"
+    },
+    {
+      "file": "000000293858.jpg",
+      "theme": "home",
+      "labels": [
+        "bottle",
+        "chair",
+        "cup"
+      ],
+      "main": "chair",
+      "title": "Góc nhà của bé",
+      "source": "https://cocodataset.org/#explore?id=293858"
+    },
+    {
+      "file": "000000379842.jpg",
+      "theme": "home",
+      "labels": [
+        "book"
+      ],
+      "main": "book",
+      "title": "Quyển sách",
+      "source": "https://cocodataset.org/#explore?id=379842"
+    },
+    {
+      "file": "000000160666.jpg",
+      "theme": "home",
+      "labels": [
+        "toothbrush"
+      ],
+      "main": "toothbrush",
+      "title": "Bàn chải đánh răng",
+      "source": "https://cocodataset.org/#explore?id=160666"
+    },
+    {
+      "file": "000000519764.jpg",
+      "theme": "home",
+      "labels": [
+        "cat",
+        "chair"
+      ],
+      "main": "chair",
+      "title": "Cái ghế",
+      "source": "https://cocodataset.org/#explore?id=519764"
+    },
+    {
+      "file": "000000262938.jpg",
+      "theme": "home",
+      "labels": [
+        "book"
+      ],
+      "main": "book",
+      "title": "Quyển sách",
+      "source": "https://cocodataset.org/#explore?id=262938"
+    },
+    {
+      "file": "000000521405.jpg",
+      "theme": "home",
+      "labels": [
+        "toothbrush"
+      ],
+      "main": "toothbrush",
+      "title": "Bàn chải đánh răng",
+      "source": "https://cocodataset.org/#explore?id=521405"
+    },
+    {
+      "file": "000000353970.jpg",
+      "theme": "home",
+      "labels": [
+        "cat",
+        "chair"
+      ],
+      "main": "chair",
+      "title": "Cái ghế",
+      "source": "https://cocodataset.org/#explore?id=353970"
+    }
+  ]
+}
