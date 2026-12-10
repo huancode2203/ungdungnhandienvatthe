@@ -749,5 +749,5 @@
       "present": 223
     }
   },
-  "weights": "E:\\NhanDienDoVat\\runs\\full18-3\\weights\\best.pt"
+  "weights": "runs/full18-3/weights/best.pt"
 }
