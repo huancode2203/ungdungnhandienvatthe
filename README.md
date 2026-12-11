@@ -23,7 +23,7 @@ Mở [ứng dụng trên máy](http://127.0.0.1:8765) và giữ cửa sổ máy 
 - **Săn sao 60 giây:** tìm vật theo yêu cầu trong thời gian giới hạn.
 - **Chạm để khám phá:** tự chọn vật trong ảnh để nghe tên. Mở **Sổ của bé** để xem lại hình dán.
 
-Ngay trên sân chơi, mục **Ảnh của bé** có ba nút: **Chọn ảnh từ máy** để chọn một hoặc nhiều ảnh JPG, PNG, WebP; **Chụp ảnh** để mở camera; và **Xem ảnh đã thêm** để mở thư viện cá nhân. Chạm ảnh để chơi, dùng nút đổi tranh để chuyển qua các ảnh cá nhân. Thư viện lưu trên trình duyệt hiện tại và cho phép xóa từng ảnh.
+Trong mục **Ảnh của bé**, chọn **Chọn ảnh từ máy** để thêm một hoặc nhiều ảnh JPG, PNG, WebP, hoặc **Chụp ảnh** để mở camera. Ảnh chọn từ máy xuất hiện ngay bên dưới hai nút. Chạm ảnh để chơi, dùng nút đổi tranh để chuyển qua các ảnh cá nhân. Thư viện lưu trên trình duyệt hiện tại và cho phép xóa từng ảnh.
 
 Ứng dụng hỗ trợ 18 loại vật dụng, trái cây và động vật. Người dùng có thể chọn tranh trong thư viện, tải ảnh hoặc chụp một khung hình bằng camera. Ảnh được xử lý trên máy chạy ứng dụng.
 

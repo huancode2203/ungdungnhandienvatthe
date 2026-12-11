@@ -1,4 +1,3 @@
-const library = $("uploads");
 const picker = $("file");
 const grid = $("upload-grid");
 const uploadStatus = $("upload-status");
@@ -34,7 +33,6 @@ function playPhoto(photo) {
   resetRound();
   uploadedPlaylist = photos.slice();
   uploadedIndex = uploadedPlaylist.indexOf(photo) - 1;
-  library.close();
   nextScene();
 }
 
@@ -43,7 +41,6 @@ async function renderPhotos() {
   previewUrls.forEach(url => URL.revokeObjectURL(url));
   previewUrls = [];
   grid.replaceChildren();
-  if (!photos.length) grid.textContent = "Chưa có ảnh. Chọn “Thêm ảnh từ máy” để bắt đầu.";
   for (const photo of photos) {
     const card = document.createElement("div");
     const play = document.createElement("button");
@@ -73,32 +70,15 @@ async function renderPhotos() {
   }
 }
 
-async function showUploads() {
-  library.showModal();
-  uploadStatus.textContent = "";
-  try { await renderPhotos(); }
-  catch { uploadStatus.textContent = "Không mở được bộ nhớ ảnh. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt."; }
-}
-$("open-uploads").onclick = showUploads;
+renderPhotos().catch(() => {
+  uploadStatus.textContent = "Không mở được ảnh đã lưu trong trình duyệt này.";
+});
 $("choose-photos").onclick = () => picker.click();
-$("close-uploads").onclick = () => library.close();
-library.onclose = () => {
-  if ($("game").hidden || !picture) return;
-  if (restartOnClose && lastBlob) {
-    restartOnClose = false;
-    const id = ++version;
-    waiting();
-    detect(lastBlob, id);
-  } else if (solved) advance();
-  else if (target) { replayPrompt(); runClock(); }
-};
-$("add-uploads").onclick = () => picker.click();
 picker.onchange = async () => {
   const files = Array.from(picker.files);
   picker.value = "";
   if (!files.length) return;
-  if (!library.open) library.showModal();
-  $("add-uploads").disabled = true;
+  $("choose-photos").disabled = true;
   const errors = [];
   let saved = 0;
   for (const [index, file] of files.entries()) {
@@ -121,10 +101,6 @@ picker.onchange = async () => {
   try {
     await renderPhotos();
     uploadStatus.textContent = "Đã thêm " + saved + "/" + files.length + " ảnh." + (errors.length ? " Bỏ qua: " + errors.join(", ") : " Chạm vào một ảnh để chơi.");
-    if (files.length === 1 && saved && library.open) {
-      const photo = photos.find(p => p.name === files[0].name && p.file.lastModified === files[0].lastModified);
-      if (photo) playPhoto(photo);
-    }
   } catch { uploadStatus.textContent = "Không mở được thư viện ảnh trong trình duyệt này."; }
-  finally { $("add-uploads").disabled = false; }
+  finally { $("choose-photos").disabled = false; }
 };

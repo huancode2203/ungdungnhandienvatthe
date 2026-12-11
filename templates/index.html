@@ -1,9 +1,12 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9ea"><title>Tìm quanh em · Chơi cùng Cáo</title><link rel="stylesheet" href="/static/style.css?v=photos2"></head><body>
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff9ea"><title>Tìm quanh em · Chơi cùng Cáo</title><link rel="stylesheet" href="/static/style.css?v=inlinephotos1"></head><body>
 <header><div class="wrap top"><button class="brand" id="home" aria-label="Về sân chơi"><span class="brand-icon">🦊</span>Tìm quanh em</button><div class="settings"><button id="sound" class="round" aria-label="Tắt âm thanh" aria-pressed="true">🔊</button><button id="grown" class="parent"><span aria-hidden="true">⚙</span> Người lớn</button></div></div></header>
 <main class="wrap">
 <section id="lobby"><div class="hero"><div class="hero-copy"><h1>Chơi trốn tìm<br><em>cùng Cáo!</em></h1><p>Nghe Cáo gọi tên rồi chạm vào đồ vật nhé.</p><button class="play" id="start"><b aria-hidden="true">▶</b> Chơi ngay</button></div></div>
 <section><div class="shelf-title"><h2>Bé muốn chơi gì?</h2><button id="open-album" class="parent">📒 Sổ của bé</button></div><div class="themes modes" role="group" aria-label="Chế độ chơi"><button data-mode="classic" aria-pressed="true">🌟 Tìm ba sao</button><button data-mode="race" aria-pressed="false">⏱️ Săn sao 60 giây</button><button data-mode="explore" aria-pressed="false">🦋 Chạm để khám phá</button></div></section><section aria-labelledby="my-images"><div class="shelf-title"><h2 id="my-images">Ảnh của bé</h2></div>
-<div class="photo-actions"><button class="parent" id="choose-photos">🖼️ Chọn ảnh từ máy</button><button class="parent" id="camera">📸 Chụp ảnh</button><button class="parent" id="open-uploads">📚 Xem ảnh đã thêm</button></div></section><div class="shelf-title"><h2>Chọn tranh để chơi</h2><span aria-hidden="true">✦</span></div>
+<div class="photo-actions"><button class="parent" id="choose-photos">🖼️ Chọn ảnh từ máy</button><button class="parent" id="camera">📸 Chụp ảnh</button></div>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+<p id="upload-status" role="status"></p>
+<div id="upload-grid" aria-labelledby="my-images"></div></section><div class="shelf-title"><h2>Chọn tranh để chơi</h2><span aria-hidden="true">✦</span></div>
 <nav class="themes" aria-label="Chủ đề tranh">
 <button type="button" data-theme="all" aria-pressed="true"><b>🌈</b> Tất cả</button>
 {% for key,title,icon,color in scenes.themes %}<button type="button" data-theme="{{key}}" aria-pressed="false"><b>{{icon}}</b> {{title}}</button>{% endfor %}
@@ -16,10 +19,5 @@
 <dialog id="album"><div class="dialog-head"><h2>📒 Sổ của bé</h2><button class="round" id="album-close" aria-label="Đóng sổ">×</button></div><p id="album-count"></p><div id="stickers"></div></dialog><dialog id="adult"><div class="dialog-head"><h2>Dành cho người lớn</h2><button class="round" id="close" aria-label="Đóng">×</button></div><label for="model">Mô hình nhận diện</label><select id="model">{% for key in models %}<option value="{{key}}">{{ 'YOLO26n-seg · COCO gốc' if key=='base' else key+' · đã huấn luyện' }}</option>{% endfor %}</select>
 <label class="check"><input type="checkbox" id="reveal"> Hiện vùng AI nhận diện</label></dialog>
 <dialog id="camera-dialog" aria-labelledby="camera-title"><div class="dialog-head"><h2 id="camera-title">📸 Chụp ảnh</h2><button id="close-camera" class="round" aria-label="Đóng camera">×</button></div><video id="video" playsinline muted hidden></video><button id="capture" class="wide" hidden>Chụp và chơi</button><p id="camera-msg" role="status"></p></dialog>
-<dialog id="uploads" aria-labelledby="uploads-title">
-<div class="dialog-head"><h2 id="uploads-title">🖼️ Ảnh của bé</h2><button class="round" id="close-uploads" aria-label="Đóng thư viện ảnh">×</button></div>
-<button class="wide" id="add-uploads">📷 Thêm ảnh từ máy</button>
-<input id="file" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-<p>Chọn một hoặc nhiều ảnh JPG, PNG, WebP. Ảnh được lưu trong trình duyệt này.</p>
-<p id="upload-status" role="status"></p><div id="upload-grid"></div></dialog>
-<script src="/static/voices.js"></script><script src="/static/game.js?v=photos2"></script><script src="/static/playmodes.js"></script><script src="/static/uploads.js?v=photos2"></script></body></html>
+
+<script src="/static/voices.js"></script><script src="/static/game.js?v=inlinephotos1"></script><script src="/static/playmodes.js"></script><script src="/static/uploads.js?v=inlinephotos1"></script></body></html>
