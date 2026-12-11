@@ -23,6 +23,8 @@ Mở [ứng dụng trên máy](http://127.0.0.1:8765) và giữ cửa sổ máy 
 - **Săn sao 60 giây:** tìm vật theo yêu cầu trong thời gian giới hạn.
 - **Chạm để khám phá:** tự chọn vật trong ảnh để nghe tên. Mở **Sổ của bé** để xem lại hình dán.
 
+Mở **Ảnh của bé → Xem ảnh đã thêm → Thêm ảnh từ máy** để chọn nhiều tệp JPG, PNG hoặc WebP. Chạm ảnh để chơi, dùng nút đổi tranh để chuyển qua các ảnh cá nhân. Thư viện lưu trên trình duyệt hiện tại và cho phép xóa từng ảnh.
+
 Ứng dụng hỗ trợ 18 loại vật dụng, trái cây và động vật. Người dùng có thể chọn tranh trong thư viện, tải ảnh hoặc chụp một khung hình bằng camera. Ảnh được xử lý trên máy chạy ứng dụng.
 
 ## Kết quả đánh giá

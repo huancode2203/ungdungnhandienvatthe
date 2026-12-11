@@ -17,7 +17,9 @@ function chooseLine(key){
 function replayPrompt(){
   if(target && currentPrompt)voice(...currentPrompt);
 }
+let uploadedPlaylist = [], uploadedIndex = -1;
 function newPlaylist(first){
+  uploadedPlaylist = [];
   playlist=scenes.map((_,i)=>i).filter(i=>!scenes[i].hidden && i!==first);
   for(let i=playlist.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));
@@ -27,6 +29,14 @@ function newPlaylist(first){
   playlistIndex=-1;
 }
 function nextScene(){
+  if(uploadedPlaylist.length){
+    uploadedIndex = (uploadedIndex + 1) % uploadedPlaylist.length;
+    const id = ++version;
+    allowedLabels = null;
+    waiting();
+    detect(uploadedPlaylist[uploadedIndex].file, id);
+    return;
+  }
   if(playlistIndex+1>=playlist.length)newPlaylist();
   loadScene(playlist[++playlistIndex]);
 }
@@ -186,6 +196,7 @@ $("grown").onclick=()=>{clearTimers();$("camera-msg").textContent="";$("adult").
 let restartOnClose=false,cameraRequest=0;
 $("adult").onclose=()=>{
   cameraRequest++;endCamera();
+  if($("uploads").open)return;
   if(restartOnClose&&lastBlob){restartOnClose=false;const id=++version;waiting();detect(lastBlob,id);}
   else if(solved&&!$("game").hidden)advance();
   else if(target){replayPrompt();runClock();}
@@ -194,12 +205,11 @@ $("close").onclick=()=>$("adult").close();
 $("model").onchange=()=>{restartOnClose=!!lastBlob;};
 $("reveal").onchange=draw;
 function customScene(blob){
+  uploadedPlaylist = [];
   allowedLabels=null;
   restartOnClose=false;solved=false;target=null;resetRound();$("adult").close();
   const id=++version;waiting();detect(blob,id);
 }
-$("file").onchange=e=>{if(e.target.files[0])customScene(e.target.files[0]);e.target.value="";};
-document.querySelector(".upload").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("file").click();}};
 $("camera").onclick=async()=>{
   const id=++cameraRequest;endCamera();
   try{
