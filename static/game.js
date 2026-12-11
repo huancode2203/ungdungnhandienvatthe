@@ -192,11 +192,9 @@ $("sound").onclick=()=>{
   $("sound").setAttribute("aria-pressed",String(soundOn));$("sound").setAttribute("aria-label",soundOn?"Tắt âm thanh":"Bật âm thanh");
   if(soundOn){if(target)replayPrompt();else voice("intro","Chào con!");}
 };
-$("grown").onclick=()=>{clearTimers();$("camera-msg").textContent="";$("adult").showModal();};
+$("grown").onclick=()=>{clearTimers();$("adult").showModal();};
 let restartOnClose=false,cameraRequest=0;
 $("adult").onclose=()=>{
-  cameraRequest++;endCamera();
-  if($("uploads").open)return;
   if(restartOnClose&&lastBlob){restartOnClose=false;const id=++version;waiting();detect(lastBlob,id);}
   else if(solved&&!$("game").hidden)advance();
   else if(target){replayPrompt();runClock();}
@@ -207,16 +205,20 @@ $("reveal").onchange=draw;
 function customScene(blob){
   uploadedPlaylist = [];
   allowedLabels=null;
-  restartOnClose=false;solved=false;target=null;resetRound();$("adult").close();
+  restartOnClose=false;solved=false;target=null;resetRound();$("camera-dialog").close();
   const id=++version;waiting();detect(blob,id);
 }
+$("close-camera").onclick = () => $("camera-dialog").close();
+$("camera-dialog").onclose = () => { cameraRequest++; endCamera(); };
 $("camera").onclick=async()=>{
+  $("camera-dialog").showModal();
+  $("camera-msg").textContent="Đang mở camera…";
   const id=++cameraRequest;endCamera();
   try{
     const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false});
-    if(id!==cameraRequest||!$("adult").open){s.getTracks().forEach(t=>t.stop());return;}
+    if(id!==cameraRequest||!$("camera-dialog").open){s.getTracks().forEach(t=>t.stop());return;}
     stream=s;const v=$("video");v.srcObject=s;await v.play();v.hidden=$("capture").hidden=false;$("camera-msg").textContent="";
   }catch{if(id===cameraRequest){endCamera();$("camera-msg").textContent="Chưa mở được camera. Bạn có thể chọn ảnh từ máy.";}}
 };
-$("capture").onclick=()=>{const v=$("video"),c=document.createElement("canvas");if(!v.videoWidth)return;c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>{if(b&&$("adult").open)customScene(b);},"image/jpeg",.9);};
+$("capture").onclick=()=>{const id=cameraRequest,v=$("video"),c=document.createElement("canvas");if(!v.videoWidth)return;c.width=v.videoWidth;c.height=v.videoHeight;c.getContext("2d").drawImage(v,0,0);c.toBlob(b=>{if(b&&id===cameraRequest&&$("camera-dialog").open)customScene(b);},"image/jpeg",.9);};
 

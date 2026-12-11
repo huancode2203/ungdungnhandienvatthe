@@ -80,7 +80,7 @@ async function showUploads() {
   catch { uploadStatus.textContent = "Không mở được bộ nhớ ảnh. Hãy kiểm tra quyền lưu dữ liệu của trình duyệt."; }
 }
 $("open-uploads").onclick = showUploads;
-$("manage-uploads").onclick = () => { $("adult").close(); showUploads(); };
+$("choose-photos").onclick = () => picker.click();
 $("close-uploads").onclick = () => library.close();
 library.onclose = () => {
   if ($("game").hidden || !picture) return;
@@ -97,6 +97,7 @@ picker.onchange = async () => {
   const files = Array.from(picker.files);
   picker.value = "";
   if (!files.length) return;
+  if (!library.open) library.showModal();
   $("add-uploads").disabled = true;
   const errors = [];
   let saved = 0;
