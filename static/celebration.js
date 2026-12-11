@@ -13,6 +13,33 @@ function stopCelebration() {
 }
 $("prize").addEventListener("close", stopCelebration);
 
+// Local coordinates for a square, a rhombus and a slanted parallelogram.
+const paperShapes = [
+  [[-1,-1], [1,-1], [1,1], [-1,1]],
+  [[0,-1.3], [0.9,0], [0,1.3], [-0.9,0]],
+  [[-0.8,-0.7], [1.4,-0.7], [0.8,0.7], [-1.4,0.7]]
+];
+
+function scatterCornerPaper(pieces, width, height, colors) {
+  const reach = Math.min(width * 0.18, height * 0.18, 140);
+  for (const horizontal of [1, -1]) {
+    for (const vertical of [1, -1]) {
+      for (let i = 0; i < 12; i++) {
+        const angle = 0.22 + Math.random() * 1.13;
+        const speed = reach * (0.9 + Math.random() * 0.7);
+        pieces.push({
+          x: horizontal > 0 ? 6 : width - 6, y: vertical > 0 ? 6 : height - 6,
+          vx: horizontal * Math.cos(angle) * speed, vy: vertical * Math.sin(angle) * speed,
+          life: 1 + Math.random() * 0.35, paper: paperShapes[i % paperShapes.length],
+          size: 4 + Math.random() * 4, rotation: Math.random() * Math.PI,
+          spin: (Math.random() - 0.5) * 5, gravity: reach * 0.22,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+  }
+}
+
 function startCelebration(seconds) {
   stopCelebration();
   if (soundOn) fanfare.play().catch(() => {});
@@ -40,22 +67,34 @@ function startCelebration(seconds) {
         const angle = 2 * Math.PI * i / 34, speed = 55 + Math.random() * 140;
         pieces.push({x, y, vx: Math.cos(angle)*speed, vy: Math.sin(angle)*speed, life: 1.25, color});
       }
-      if (seconds === 10) {
-        for (const sx of [0,1]) for (const sy of [0,1]) for (let i = 0; i < 9; i++) {
-          pieces.push({x:sx*width, y:sy*height, vx:(0.5-sx)*width*(0.65+Math.random()*0.55),
-            vy:(0.5-sy)*height*(0.65+Math.random()*0.55)-55, life:1.65, paper:true, color:colors[i%colors.length]});
-        }
-      }
+      if (seconds === 10) scatterCornerPaper(pieces, width, height, colors);
     }
     pen.clearRect(0,0,width,height);
     for (let i=pieces.length-1; i>=0; i--) {
       const p = pieces[i];
       p.life -= dt;
       if (p.life<=0) { pieces.splice(i,1); continue; }
-      p.x += p.vx*dt; p.y += p.vy*dt; p.vy += 85*dt;
+      if (p.paper) {
+        const drag = Math.exp(-2.6 * dt);
+        p.vx *= drag;
+        p.vy = p.vy * drag + p.gravity * dt;
+        p.rotation += p.spin * dt;
+      } else {
+        p.vy += 85 * dt;
+      }
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
       pen.save(); pen.fillStyle=p.color; pen.globalAlpha=Math.min(1,p.life*2);
       pen.translate(p.x,p.y);
-      if(p.paper){pen.rotate(p.life*7);pen.fillRect(-5,-2,10,4);}
+      if (p.paper) {
+        pen.rotate(p.rotation);
+        pen.scale(p.size, p.size);
+        pen.beginPath();
+        pen.moveTo(...p.paper[0]);
+        for (const point of p.paper.slice(1)) pen.lineTo(...point);
+        pen.closePath();
+        pen.fill();
+      }
       else{pen.beginPath();pen.arc(0,0,3,0,2*Math.PI);pen.fill();}
       pen.restore();
     }
