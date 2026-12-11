@@ -61,10 +61,18 @@ function runClock(){
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pauseClock();else runClock();});
 function finishRound(){
   const prize=$("prize"),race=mode==="race";
-  prize.querySelector("h2").textContent=race?"Hết giờ rồi!":"Giỏi quá, bé ơi!";
+  prize.querySelector("h2").textContent=race?"Chúc mừng bé!":"Giỏi quá, bé ơi!";
   prize.querySelector(".gold").textContent=race?"⭐ "+stars:"★ ★ ★";
-  prize.querySelector("p").textContent=race?"Con tìm được "+stars+" ngôi sao.":"Con đã tìm được ba ngôi sao.";
-  prize.showModal();if(race)voice("times-up","Hết giờ rồi!");else voice(...chooseLine("finish"));
+  prize.querySelector("p").textContent=race?"Con đã săn được "+stars+" ngôi sao!":"Con đã tìm được ba ngôi sao.";
+  prize.showModal();
+  if (!race) { voice(...chooseLine("finish")); return; }
+  stopVoice();
+  if (soundOn && window.speechSynthesis) {
+    const message = new SpeechSynthesisUtterance("Chúc mừng bé! Con đã săn được " + stars + " ngôi sao!");
+    message.lang = "vi-VN";
+    window.speechSynthesis.speak(message);
+  }
+  if (stars >= 10) startCelebration(stars >= 20 ? 10 : 5);
 }
 
 showStars();

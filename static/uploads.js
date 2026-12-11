@@ -74,9 +74,22 @@ renderPhotos().catch(() => {
   uploadStatus.textContent = "Không mở được ảnh đã lưu trong trình duyệt này.";
 });
 $("choose-photos").onclick = () => picker.click();
-picker.onchange = async () => {
+picker.onchange = () => {
   const files = Array.from(picker.files);
   picker.value = "";
+  addPhotos(files);
+};
+document.addEventListener("paste", event => {
+  if ($("lobby").hidden || document.querySelector("dialog[open]") ||
+      event.target.closest?.('input, textarea, [contenteditable="true"]')) return;
+  const files = Array.from(event.clipboardData?.files || []).filter(file => file.type.startsWith("image/"));
+  if (files.length) {
+    event.preventDefault();
+    addPhotos(files);
+  }
+});
+
+async function addPhotos(files) {
   if (!files.length) return;
   $("choose-photos").disabled = true;
   const errors = [];
@@ -103,4 +116,4 @@ picker.onchange = async () => {
     uploadStatus.textContent = "Đã thêm " + saved + "/" + files.length + " ảnh." + (errors.length ? " Bỏ qua: " + errors.join(", ") : " Chạm vào một ảnh để chơi.");
   } catch { uploadStatus.textContent = "Không mở được thư viện ảnh trong trình duyệt này."; }
   finally { $("choose-photos").disabled = false; }
-};
+}

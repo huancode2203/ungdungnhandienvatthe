@@ -12,3 +12,5 @@
 #upload-grid span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .photo-actions{display:flex;flex-wrap:wrap;gap:10px}.photo-actions button{min-height:48px}#camera-dialog video{display:block;width:100%;height:auto;border-radius:14px}#camera-dialog video[hidden]{display:none}
+
+#celebration{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:2}
